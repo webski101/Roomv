@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Room, Five What-Ifs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b14">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D room"></canvas>
+
+<header id="hud">
+  <div id="title">
+    <small>One Room · Five What-Ifs</small>
+    <h1 id="wtitle">Just a room</h1>
+    <p id="wcap"></p>
+  </div>
+  <div id="tools"></div>
+</header>
+
+<div id="subtitle" aria-live="polite"></div>
+<div id="storybar"><i></i></div>
+<nav id="dock" aria-label="Worlds"></nav>
+<div id="wash"></div>
+<div id="debug" hidden></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

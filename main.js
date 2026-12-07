@@ -1,0 +1,165 @@
+// One Room, Five What-Ifs — orchestrator. manifest.json is the single source of truth.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createSlots, skinSlot, loadGLB } from './js/props.js';
+import { createCharacter } from './js/character.js';
+import { createFX } from './js/fx.js';
+import { motionFor, reactionFor, REACT_DUR, easeOutBack, clamp01 } from './js/motion.js';
+
+const Q = new URLSearchParams(location.search);
+const M = await fetch('manifest.json').then(r => r.json());
+const W = M.worlds, TR_DUR = 1.1, TR_SWAP = .45;
+const $ = id => document.getElementById(id);
+
+// ---------- renderer / scene / camera ----------
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let pixelRatio = Math.min(devicePixelRatio || 1, 2);
+renderer.setPixelRatio(pixelRatio);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#cfd8e3'); scene.fog = new THREE.FogExp2('#cfd8e3', 0);
+const camera = new THREE.PerspectiveCamera(40, 1, .1, 80);
+const controls = new OrbitControls(camera, canvas);
+Object.assign(controls, { enableDamping: true, dampingFactor: .07, enablePan: false, minDistance: 3.5, maxDistance: 16,
+  maxPolarAngle: 1.5, minPolarAngle: .15, minAzimuthAngle: -.35, maxAzimuthAngle: 1.45, rotateSpeed: .7 });
+controls.target.set(0, 1, 0);
+let userMoved = false;
+controls.addEventListener('start', () => { userMoved = true; });
+
+function homeCamera(force) {
+  const asp = innerWidth / innerHeight, k = asp < 1 ? 1 + (1 / asp - 1) * .62 : 1;
+  camera.fov = asp < 1 ? 48 : 40;
+  if (force || !userMoved) camera.position.set(5.6 * k, 4.4 * k, 6.6 * k);
+  camera.aspect = asp; camera.updateProjectionMatrix();
+}
+function resize() { renderer.setSize(innerWidth, innerHeight, false); homeCamera(); }
+addEventListener('resize', resize); resize(); controls.update();
+
+// ---------- room shell ----------
+const half = M.room.size / 2, RH = M.room.height;
+const wallMat = new THREE.MeshStandardMaterial({ roughness: .95 }), floorMat = new THREE.MeshStandardMaterial({ roughness: .85 });
+const slabMat = new THREE.MeshStandardMaterial({ roughness: 1 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(M.room.size, M.room.size), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const back = new THREE.Mesh(new THREE.PlaneGeometry(M.room.size, RH), wallMat); back.position.set(0, RH / 2, -half); back.receiveShadow = true;
+const left = new THREE.Mesh(new THREE.PlaneGeometry(M.room.size, RH), wallMat); left.position.set(-half, RH / 2, 0); left.rotation.y = Math.PI / 2; left.receiveShadow = true;
+const slab = new THREE.Mesh(new THREE.BoxGeometry(M.room.size + .3, .25, M.room.size + .3), slabMat); slab.position.y = -.126; slab.receiveShadow = true;
+const trimMat = new THREE.MeshStandardMaterial({ roughness: .9 });
+const trimB = new THREE.Mesh(new THREE.BoxGeometry(M.room.size, .12, .04), trimMat); trimB.position.set(0, .06, -half + .02);
+const trimL = new THREE.Mesh(new THREE.BoxGeometry(.04, .12, M.room.size), trimMat); trimL.position.set(-half + .02, .06, 0);
+scene.add(floor, back, left, slab, trimB, trimL);
+
+// ---------- lights ----------
+const hemi = new THREE.HemisphereLight('#ffffff', '#444455', .9);
+const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(4, 7.5, 5); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 }); key.shadow.bias = -.0004; key.shadow.normalBias = .03;
+const lampPos = M.slots.lamp.pos;
+const lampLight = new THREE.PointLight('#ffd9a0', 6, 7, 2); lampLight.position.set(lampPos[0], M.slots.lamp.size[1] * .9, lampPos[2] + .1);
+scene.add(hemi, key, lampLight);
+
+// ---------- actors ----------
+const slots = createSlots(M, scene);
+const slotList = Object.values(slots);
+const fx = createFX(scene, M.room.size, RH);
+const character = createCharacter(M, scene, slots, loadGLB);
+
+// ---------- world state ----------
+const col = k => new THREE.Color(k);
+const cur = { wall: col(W[0].wall), floor: col(W[0].floor), bg: col(W[0].bg), fog: col(W[0].fog), light: col(W[0].light.color), li: W[0].light.intensity, fd: W[0].fogDensity, em: W[0].emissive, lamp: col(W[0].accents[2]) };
+let wi = -1, tr = null, queued = null, time = 0;
+const ids = W.map(w => w.id);
+const index = v => { const n = parseInt(v); return Number.isInteger(n) && n >= 1 && n <= W.length ? n - 1 : Math.max(0, ids.indexOf(v)); };
+
+function applyWorld(i) {
+  wi = i; const w = W[i];
+  slotList.forEach(s => skinSlot(s, w, s.idx, sl => sl.lateT = 0));
+  character.setWorld(w); fx.setWorld(w.particles, w.fx);
+  const t = $('title'); $('wtitle').textContent = w.title; $('wcap').textContent = w.caption;
+  document.documentElement.style.setProperty('--acc', w.accents[0]);
+  [...$('dock').children].forEach((b, j) => b.setAttribute('aria-current', j === i));
+  const u = new URL(location.href); u.searchParams.set('world', w.id); history.replaceState(null, '', u);
+  onWorldApplied?.(w, i);
+}
+let onWorldApplied = null;
+
+export function goto(i, { instant = false } = {}) {
+  i = (i + W.length) % W.length;
+  if (tr) { queued = i; return; }
+  if (i === wi && !instant) return;
+  if (instant) { applyWorld(i); tr = { t: TR_SWAP, swapped: true, to: i, from: i, intro: true }; return; }
+  tr = { t: 0, swapped: false, to: i, from: wi };
+  $('title').classList.add('swap');
+  const wash = $('wash'), c = W[i].accents[0];
+  wash.style.background = `radial-gradient(circle at 50% 55%, ${c}, ${W[i].fog} 70%)`;
+  wash.animate([{ opacity: 0 }, { opacity: .85, offset: .4 }, { opacity: 0 }], { duration: TR_DUR * 1000, easing: 'ease-in-out' });
+}
+
+// ---------- colour lerp ----------
+function lerpColors(dt) {
+  const w = W[tr?.to ?? wi], k = 1 - Math.exp(-dt * 3.2);
+  cur.wall.lerp(col(w.wall), k); cur.floor.lerp(col(w.floor), k); cur.bg.lerp(col(w.bg), k); cur.fog.lerp(col(w.fog), k);
+  cur.light.lerp(col(w.light.color), k); cur.li += (w.light.intensity - cur.li) * k; cur.fd += (w.fogDensity - cur.fd) * k; cur.em += (w.emissive - cur.em) * k;
+  cur.lamp.lerp(col(w.accents[2]), k);
+  wallMat.color.copy(cur.wall); floorMat.color.copy(cur.floor);
+  wallMat.emissive.copy(cur.wall); wallMat.emissiveIntensity = cur.em * .3; floorMat.emissive.copy(cur.floor); floorMat.emissiveIntensity = cur.em * .25; slabMat.color.copy(cur.floor).multiplyScalar(.45); trimMat.color.copy(cur.wall).multiplyScalar(.8);
+  scene.background.copy(cur.bg); scene.fog.color.copy(cur.fog); scene.fog.density = cur.fd;
+  key.color.copy(cur.light); key.intensity = cur.li;
+  hemi.color.copy(cur.bg).lerp(col('#ffffff'), .55); hemi.groundColor.copy(cur.floor); hemi.intensity = .55 + cur.em * .5;
+  lampLight.color.copy(cur.lamp).lerp(col('#fff0cf'), .4);
+}
+
+// ---------- per-frame ----------
+const _o = {}, _v = new THREE.Vector3();
+let dollyApplied = 0, baseFov = camera.fov;
+function update(dt) {
+  time += dt;
+  lerpColors(dt);
+  // transition: shrink-out -> swap -> pop-in (ease-out-back), camera dolly + fov kick
+  let dolly = 0, popOf = () => 1;
+  if (tr) {
+    tr.t += dt;
+    if (!tr.swapped && tr.t >= TR_SWAP) { applyWorld(tr.to); tr.swapped = true; $('title').classList.remove('swap'); }
+    const t = tr.t;
+    popOf = i => t < TR_SWAP ? (tr.intro ? 0 : 1 - Math.pow(clamp01((t - i * .02) / .4), 3)) : easeOutBack((t - TR_SWAP - i * .035) / .55);
+    dolly = .13 * Math.sin(Math.PI * clamp01(t / TR_DUR)) ** 1.2;
+    if (t >= TR_DUR) { tr = null; popOf = () => 1; dolly = 0; if (queued !== null) { const q = queued; queued = null; goto(q); } }
+  }
+  // objects
+  const lampFlick = W[wi].motion === 'flicker';
+  for (const s of slotList) {
+    const m = motionFor(W[wi].motion, s, time, Object.assign(_o, { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, sx: 1, sy: 1, sz: 1 }));
+    let glow = 0;
+    if (s.react) { s.react.t += dt; const u = s.react.t / REACT_DUR[s.react.type]; if (u >= 1) s.react = null; else glow = reactionFor(s.react.type, u, m); }
+    let pm = tr ? popOf(s.idx) : 1;
+    if (s.lateT !== undefined) { s.lateT += dt / .5; pm *= easeOutBack(s.lateT); if (s.lateT >= 1) s.lateT = undefined; }
+    pm = Math.max(pm, .0001);
+    s.node.position.set(s.pos[0] + m.x, s.pos[1] + m.y, s.pos[2] + m.z);
+    s.node.rotation.set(m.rx, m.ry, m.rz);
+    s.node.scale.set(m.sx * pm, m.sy * pm, m.sz * pm);
+    const flick = lampFlick && s.name === 'lamp' ? (Math.sin(time * 37) * Math.sin(time * 11.3) > .15 ? .15 : 1) * (Math.random() < .03 ? 0 : 1) : 1;
+    s.mats.glow.emissiveIntensity = (s.baseGlow || .6) * (1 + glow * 2.5) * flick;
+    [s.mats.main, s.mats.dark, s.mats.light].forEach(mt => mt.emissiveIntensity = cur.em * .35 + glow * .9);
+    if (s.name === 'lamp') lampLight.intensity = (6 + glow * 14) * flick * (.6 + cur.em * .6);
+  }
+  character.st.pop = tr ? popOf(8) : 1;
+  character.update(dt, time);
+  fx.update(dt, time);
+  onUpdate?.(dt, time);
+  // camera: undo last frame's dolly, let orbit controls run, re-apply
+  if (dollyApplied) camera.position.sub(controls.target).divideScalar(1 - dollyApplied).add(controls.target);
+  controls.update();
+  camera.position.sub(controls.target).multiplyScalar(1 - dolly).add(controls.target); dollyApplied = dolly;
+  const fov = baseFov + dolly * 40; if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+let onUpdate = null;
+
+// ---------- UI ----------
+const dock = $('dock');
+W.forEach((w, i) => { const b = document.createElement('button'); b.innerHTML = `<b>${i + 1}</b><span>${w.short}</span>`; b.title = w.title; b.onclick = () => goto(i); dock.appendChild(b); });
+
+// ---------- boot ----------
+goto(index(Q.get('world') ?? '1'), { instant: true });
+const timer = new THREE.Timer();
+renderer.setAnimationLoop(ts => { timer.update(ts); update(Math.min(timer.getDelta(), .05)); renderer.render(scene, camera); });
+window.__app = { goto, get world() { return W[wi].id; }, renderer, scene, camera };

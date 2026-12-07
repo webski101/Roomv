@@ -1,0 +1,783 @@
+{
+  "title": "One Room, Five What-Ifs",
+  "storyLength": 20,
+  "room": {
+    "size": 6,
+    "height": 3
+  },
+  "slots": {
+    "bed": {
+      "mount": "floor",
+      "pos": [
+        1.7,
+        0,
+        -1.8
+      ],
+      "size": [
+        1.6,
+        0.6,
+        2.2
+      ],
+      "rotY": 0,
+      "stand": [
+        0.5,
+        -1.4
+      ]
+    },
+    "desk": {
+      "mount": "floor",
+      "pos": [
+        -1.7,
+        0,
+        -2.5
+      ],
+      "size": [
+        1.6,
+        0.8,
+        0.8
+      ],
+      "rotY": 0,
+      "stand": [
+        -1.7,
+        -1.6
+      ]
+    },
+    "lamp": {
+      "mount": "floor",
+      "pos": [
+        -0.2,
+        0,
+        -2.6
+      ],
+      "size": [
+        0.35,
+        1.5,
+        0.35
+      ],
+      "rotY": 0,
+      "stand": [
+        -0.1,
+        -1.9
+      ]
+    },
+    "wardrobe": {
+      "mount": "floor",
+      "pos": [
+        -2.55,
+        0,
+        0.9
+      ],
+      "size": [
+        0.8,
+        2.0,
+        1.4
+      ],
+      "rotY": 1.5708,
+      "stand": [
+        -1.6,
+        0.9
+      ]
+    },
+    "rug": {
+      "mount": "floor",
+      "pos": [
+        0.3,
+        0,
+        1.0
+      ],
+      "size": [
+        2.2,
+        0.03,
+        1.6
+      ],
+      "rotY": 0,
+      "stand": [
+        0.3,
+        1.0
+      ]
+    },
+    "plant": {
+      "mount": "floor",
+      "pos": [
+        -2.5,
+        0,
+        2.4
+      ],
+      "size": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotY": 0,
+      "stand": [
+        -1.7,
+        1.9
+      ]
+    },
+    "window": {
+      "mount": "wall",
+      "pos": [
+        -1.7,
+        1.7,
+        -2.95
+      ],
+      "size": [
+        1.6,
+        1.2,
+        0.1
+      ],
+      "rotY": 0,
+      "stand": [
+        -0.9,
+        -1.5
+      ]
+    },
+    "poster": {
+      "mount": "wall",
+      "pos": [
+        -2.95,
+        1.6,
+        -1.0
+      ],
+      "size": [
+        0.1,
+        1.0,
+        0.7
+      ],
+      "rotY": 1.5708,
+      "stand": [
+        -2.1,
+        -1.0
+      ]
+    }
+  },
+  "character": {
+    "pos": [
+      0.3,
+      0,
+      1.0
+    ],
+    "height": 1.7,
+    "glb": null
+  },
+  "worlds": [
+    {
+      "id": "room",
+      "short": "Room",
+      "title": "Just a room",
+      "caption": "A tidy bedsit. Nothing is happening. Yet.",
+      "wall": "#e8e0d2",
+      "floor": "#b99d7a",
+      "bg": "#cfd8e3",
+      "fog": "#cfd8e3",
+      "fogDensity": 0.0,
+      "light": {
+        "color": "#fff1dc",
+        "intensity": 2.2
+      },
+      "emissive": 0.15,
+      "accents": [
+        "#7c9ccf",
+        "#a0774f",
+        "#f2c15b",
+        "#8a6d57",
+        "#c0524b",
+        "#5f9e5a",
+        "#9fd3ee",
+        "#d98e5f"
+      ],
+      "motion": "none",
+      "character": {
+        "behavior": "idle",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#fff4d6",
+        "size": 0.03,
+        "vy": 0.02,
+        "drift": 0.03,
+        "opacity": 0.5
+      },
+      "fx": {
+        "gravity": -6
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "idle",
+          "caption": "Just a room. Nothing is happening. Yet."
+        },
+        {
+          "t": 5,
+          "action": "move:desk",
+          "caption": "6 AM. Same desk. Same sigh."
+        },
+        {
+          "t": 10,
+          "action": "look:window",
+          "caption": "The window shows the same grey street."
+        },
+        {
+          "t": 15,
+          "action": "move:rug",
+          "caption": "Every room is one what-if away from something else."
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "shake",
+          "Squeak."
+        ],
+        "desk": [
+          "shake",
+          "Wobbly. Always was."
+        ],
+        "lamp": [
+          "glow",
+          "Click. Light."
+        ],
+        "wardrobe": [
+          "shake",
+          "Just clothes in there. Probably."
+        ],
+        "rug": [
+          "spill",
+          "A puff of dust."
+        ],
+        "plant": [
+          "shake",
+          "Needs water."
+        ],
+        "window": [
+          "glow",
+          "Grey street. Still grey."
+        ],
+        "poster": [
+          "shake",
+          "Slightly crooked now."
+        ],
+        "character": [
+          "hop",
+          "Hi."
+        ]
+      }
+    },
+    {
+      "id": "underwater",
+      "short": "Flooded",
+      "title": "What if it flooded?",
+      "caption": "The window gave way. The room is full of sea.",
+      "wall": "#2c8c9a",
+      "floor": "#1d5f6b",
+      "bg": "#06323d",
+      "fog": "#0b5a6a",
+      "fogDensity": 0.055,
+      "light": {
+        "color": "#8fe8ff",
+        "intensity": 2.4
+      },
+      "emissive": 0.35,
+      "accents": [
+        "#ff8a65",
+        "#ffd166",
+        "#7ff0ff",
+        "#f78fb3",
+        "#fff1a8",
+        "#3ddc97",
+        "#a0f0ff",
+        "#ff6b9d"
+      ],
+      "motion": "bob",
+      "character": {
+        "behavior": "swim",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#bff6ff",
+        "size": 0.07,
+        "vy": 0.55,
+        "drift": 0.12,
+        "opacity": 0.7
+      },
+      "fx": {
+        "gravity": 1.2
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "swim",
+          "caption": "Glub. The room was never meant to hold this much ocean."
+        },
+        {
+          "t": 5,
+          "action": "move:plant",
+          "caption": "The plant is thriving. Everything else is not."
+        },
+        {
+          "t": 10,
+          "action": "reach:window",
+          "caption": "The window won't open. Pressure, again."
+        },
+        {
+          "t": 15,
+          "action": "wave",
+          "caption": "Bubbles are a language here. Say hello."
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "spill",
+          "Bubbles escape the mattress."
+        ],
+        "desk": [
+          "spill",
+          "Papers drift up like jellyfish."
+        ],
+        "lamp": [
+          "glow",
+          "The lamp glows like an anglerfish."
+        ],
+        "wardrobe": [
+          "spill",
+          "A single sock swims out."
+        ],
+        "rug": [
+          "launch",
+          "The rug flaps like a manta ray."
+        ],
+        "plant": [
+          "glow",
+          "Kelp mode: on."
+        ],
+        "window": [
+          "shake",
+          "Pressure creaks."
+        ],
+        "poster": [
+          "spin",
+          "The poster drifts away."
+        ],
+        "character": [
+          "hop",
+          "Glub?"
+        ]
+      }
+    },
+    {
+      "id": "alive",
+      "short": "Alive",
+      "title": "What if the furniture woke up?",
+      "caption": "Every object has opinions. Most are about you.",
+      "wall": "#6a3fa0",
+      "floor": "#4b2a73",
+      "bg": "#2a1448",
+      "fog": "#3a1c63",
+      "fogDensity": 0.012,
+      "light": {
+        "color": "#ffc6f0",
+        "intensity": 2.6
+      },
+      "emissive": 0.4,
+      "accents": [
+        "#ff7eb6",
+        "#ffb347",
+        "#ffe66d",
+        "#7be0ad",
+        "#ff5d73",
+        "#8be9fd",
+        "#ffd1ff",
+        "#f4a261"
+      ],
+      "motion": "alive",
+      "character": {
+        "behavior": "panic",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#ffd1ff",
+        "size": 0.05,
+        "vy": 0.15,
+        "drift": 0.2,
+        "opacity": 0.8
+      },
+      "fx": {
+        "gravity": -5
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "panic",
+          "caption": "THE FURNITURE IS LOOKING AT ME."
+        },
+        {
+          "t": 5,
+          "action": "move:wardrobe",
+          "caption": "The wardrobe has opinions. Mostly about my outfit."
+        },
+        {
+          "t": 10,
+          "action": "look:bed",
+          "caption": "The bed has been judging me for years."
+        },
+        {
+          "t": 15,
+          "action": "cheer",
+          "caption": "Okay. Okay. Maybe we're friends now?"
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "hop",
+          "Five more minutes!"
+        ],
+        "desk": [
+          "hop",
+          "I have SO many deadlines."
+        ],
+        "lamp": [
+          "glow",
+          "I'm having a bright idea."
+        ],
+        "wardrobe": [
+          "shake",
+          "Hey! Personal space!"
+        ],
+        "rug": [
+          "launch",
+          "Wheee! Flying carpet!"
+        ],
+        "plant": [
+          "spin",
+          "I've been watching you sleep."
+        ],
+        "window": [
+          "glow",
+          "I saw that."
+        ],
+        "poster": [
+          "shake",
+          "Don't look at me like that."
+        ],
+        "character": [
+          "hop",
+          "AAAH!"
+        ]
+      }
+    },
+    {
+      "id": "zerog",
+      "short": "Zero-G",
+      "title": "What if gravity left?",
+      "caption": "Gravity left without leaving a note.",
+      "wall": "#1c2c5c",
+      "floor": "#142048",
+      "bg": "#050818",
+      "fog": "#0a1030",
+      "fogDensity": 0.02,
+      "light": {
+        "color": "#a8c4ff",
+        "intensity": 2.0
+      },
+      "emissive": 0.45,
+      "accents": [
+        "#5aa9ff",
+        "#c9a7ff",
+        "#ffe08a",
+        "#7ee8d0",
+        "#ff8fab",
+        "#9dff8a",
+        "#cde3ff",
+        "#ffb86b"
+      ],
+      "motion": "float",
+      "character": {
+        "behavior": "float",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#dfe8ff",
+        "size": 0.04,
+        "vy": 0.0,
+        "drift": 0.08,
+        "opacity": 0.9
+      },
+      "fx": {
+        "gravity": 0
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "float",
+          "caption": "Gravity left without leaving a note."
+        },
+        {
+          "t": 5,
+          "action": "move:lamp",
+          "caption": "The lamp is drifting away. So is my dignity."
+        },
+        {
+          "t": 10,
+          "action": "reach:desk",
+          "caption": "My coffee is orbiting the desk."
+        },
+        {
+          "t": 15,
+          "action": "cheer",
+          "caption": "Honestly? I could get used to this."
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "launch",
+          "Bed: launched."
+        ],
+        "desk": [
+          "launch",
+          "Papers everywhere. Forever."
+        ],
+        "lamp": [
+          "spin",
+          "Lamp, now with orbit."
+        ],
+        "wardrobe": [
+          "launch",
+          "Socks achieve escape velocity."
+        ],
+        "rug": [
+          "launch",
+          "A magic carpet, but physics."
+        ],
+        "plant": [
+          "spill",
+          "Soil, in suspension."
+        ],
+        "window": [
+          "glow",
+          "Stars. So many stars."
+        ],
+        "poster": [
+          "spin",
+          "Wait, which way is up?"
+        ],
+        "character": [
+          "hop",
+          "Whoa."
+        ]
+      }
+    },
+    {
+      "id": "ghost",
+      "short": "Ghost",
+      "title": "What if you were the ghost?",
+      "caption": "Nobody can see you. The room remembers.",
+      "wall": "#8d949c",
+      "floor": "#6a6f76",
+      "bg": "#1b1e24",
+      "fog": "#2b3038",
+      "fogDensity": 0.04,
+      "light": {
+        "color": "#cfd8e6",
+        "intensity": 1.3
+      },
+      "emissive": 0.12,
+      "accents": [
+        "#a9b0b8",
+        "#8c8f94",
+        "#e7d9a0",
+        "#7d838a",
+        "#b6a9a0",
+        "#8f9b8d",
+        "#c8d6e4",
+        "#9a8f9c"
+      ],
+      "motion": "flicker",
+      "character": {
+        "behavior": "drift",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#c8d3df",
+        "size": 0.05,
+        "vy": 0.08,
+        "drift": 0.1,
+        "opacity": 0.4
+      },
+      "fx": {
+        "gravity": 0.4
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "appear",
+          "caption": "You are the ghost. Nobody can see you."
+        },
+        {
+          "t": 5,
+          "action": "reach:wardrobe",
+          "caption": "You try to open the wardrobe. Your hand passes through."
+        },
+        {
+          "t": 10,
+          "action": "move:window",
+          "caption": "The living moved on. The window remembers."
+        },
+        {
+          "t": 15,
+          "action": "fade",
+          "caption": "You fade. The room keeps its secrets."
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "shake",
+          "Still warm. Not yours."
+        ],
+        "desk": [
+          "shake",
+          "A half-finished letter."
+        ],
+        "lamp": [
+          "glow",
+          "The lamp flickers when you're near."
+        ],
+        "wardrobe": [
+          "shake",
+          "It creaks. You didn't touch it."
+        ],
+        "rug": [
+          "spill",
+          "Dust. So much dust."
+        ],
+        "plant": [
+          "shake",
+          "It died years ago. It's still here."
+        ],
+        "window": [
+          "glow",
+          "A face. Is it yours?"
+        ],
+        "poster": [
+          "spin",
+          "The poster turns to watch you."
+        ],
+        "character": [
+          "glow",
+          "Boo?"
+        ]
+      }
+    },
+    {
+      "id": "future",
+      "short": "2126",
+      "title": "What if it is 2126?",
+      "caption": "Same room. A hundred years of upgrades.",
+      "wall": "#2d1b7a",
+      "floor": "#1a0b45",
+      "bg": "#0b0524",
+      "fog": "#120830",
+      "fogDensity": 0.022,
+      "light": {
+        "color": "#ff5ad9",
+        "intensity": 2.4
+      },
+      "emissive": 0.9,
+      "accents": [
+        "#00f0ff",
+        "#ff2bd6",
+        "#b7ff3c",
+        "#ffe14d",
+        "#7b5cff",
+        "#00ffa3",
+        "#ff7a59",
+        "#4dc3ff"
+      ],
+      "motion": "spin",
+      "character": {
+        "behavior": "dance",
+        "glb": null,
+        "clip": null
+      },
+      "particles": {
+        "color": "#00f0ff",
+        "size": 0.045,
+        "vy": -0.35,
+        "drift": 0.02,
+        "opacity": 0.85
+      },
+      "fx": {
+        "gravity": -2
+      },
+      "assets": {},
+      "story": [
+        {
+          "t": 0,
+          "action": "dance",
+          "caption": "2126. The room dances. So does everyone in it."
+        },
+        {
+          "t": 5,
+          "action": "move:desk",
+          "caption": "The desk is a hologram now. Still unpaid invoices."
+        },
+        {
+          "t": 10,
+          "action": "wave",
+          "caption": "Hello, future me. I hope you got a bigger room."
+        },
+        {
+          "t": 15,
+          "action": "cheer",
+          "caption": "The room never moved. The century did."
+        }
+      ],
+      "reactions": {
+        "bed": [
+          "glow",
+          "Sleep cycle: optimised."
+        ],
+        "desk": [
+          "spill",
+          "Data. Mostly cat videos."
+        ],
+        "lamp": [
+          "glow",
+          "Mood lighting: Tuesday."
+        ],
+        "wardrobe": [
+          "spin",
+          "Outfit: printed in 4 seconds."
+        ],
+        "rug": [
+          "glow",
+          "The floor is now a screen."
+        ],
+        "plant": [
+          "spin",
+          "Photosynthesis, but neon."
+        ],
+        "window": [
+          "glow",
+          "Skyline: 412 floors."
+        ],
+        "poster": [
+          "glow",
+          "Vintage 2026 poster."
+        ],
+        "character": [
+          "hop",
+          "Beep boop."
+        ]
+      }
+    }
+  ]
+}
