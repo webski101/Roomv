@@ -3,3 +3,4 @@ node_modules/
 *.log
 assets/**/*.glb.tmp
 assets_src/
+*.zip
