@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createSlots, skinSlot, loadGLB } from './js/props.js';
 import { createCharacter } from './js/character.js';
 import { createFX } from './js/fx.js';
+import { createLife } from './js/life.js';
 import { motionFor, reactionFor, REACT_DUR, easeOutBack, clamp01 } from './js/motion.js';
 
 const Q = new URLSearchParams(location.search);
@@ -154,12 +155,24 @@ function update(dt) {
 }
 let onUpdate = null;
 
+// ---------- life: stories, subtitles, reactions, auto-play ----------
+const life = createLife({ M, W, slots, character, fx, camera, canvas, goto, getWi: () => wi, audio: null, autoplay: Q.get('autoplay') !== '0' });
+onWorldApplied = (w, i) => life.start(w);
+onUpdate = (dt) => life.update(dt);
+addEventListener('keydown', () => life.touch()); addEventListener('wheel', () => life.touch(), { passive: true });
+
 // ---------- UI ----------
 const dock = $('dock');
 W.forEach((w, i) => { const b = document.createElement('button'); b.innerHTML = `<b>${i + 1}</b><span>${w.short}</span>`; b.title = w.title; b.onclick = () => goto(i); dock.appendChild(b); });
+
+const tools = $('tools');
+const autoBtn = Object.assign(document.createElement('button'), { className: 'tool', textContent: 'AUTO', title: 'Auto-play worlds when idle' });
+autoBtn.setAttribute('aria-pressed', life.st.autoplay);
+autoBtn.onclick = () => { life.st.autoplay = !life.st.autoplay; autoBtn.setAttribute('aria-pressed', life.st.autoplay); life.touch(); };
+tools.appendChild(autoBtn);
 
 // ---------- boot ----------
 goto(index(Q.get('world') ?? '1'), { instant: true });
 const timer = new THREE.Timer();
 renderer.setAnimationLoop(ts => { timer.update(ts); update(Math.min(timer.getDelta(), .05)); renderer.render(scene, camera); });
-window.__app = { goto, get world() { return W[wi].id; }, renderer, scene, camera };
+window.__app = { goto, life, character, slots, get world() { return W[wi].id; }, renderer, scene, camera };

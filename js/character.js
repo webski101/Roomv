@@ -74,7 +74,7 @@ export function createCharacter(manifest, scene, slots, loadGLB) {
   [lArm, rArm].forEach(a => add(a.lo, new THREE.SphereGeometry(.055, 10, 8), M.skin, 0, -.31, 0));
   const lLeg = limb(pelvis, .09, 0, M.pants, .44, M.pants), rLeg = limb(pelvis, -.09, 0, M.pants, .44, M.pants);
   [lLeg, rLeg].forEach(l => add(l.lo, new THREE.BoxGeometry(.11, .07, .24), M.shoe, 0, -.43, .05));
-  const mats = Object.values(M);
+  const mats = Object.values(M), meshes = []; rig.traverse(o => o.isMesh && meshes.push(o));
 
   // ---------- state ----------
   const st = { base: 'idle', action: 'idle', overlayT: 0, oneShotEnd: 0, moveTo: null, face: null, moving: false, t: 0,
@@ -115,7 +115,7 @@ export function createCharacter(manifest, scene, slots, loadGLB) {
   // ---------- public API ----------
   const pt = n => slots[n] && new THREE.Vector3(slots[n].pos[0], 0, slots[n].pos[2]);
   function setWorld(w) {
-    st.base = w.character.behavior; st.alphaBase = st.base === 'drift' ? .5 : 1;
+    st.base = w.character.behavior; st.alphaBase = st.base === 'drift' ? .4 : 1;
     st.alpha = st.alphaTarget = st.alphaBase; st.action = 'idle'; st.moveTo = null; st.face = null; st.moving = false; st.overlayT = 0; st.oneShotEnd = 0;
     root.position.copy(home); st.yaw = .5; worldClip = w.character.clip;
     useGLB(w.character.glb || def.glb); playClip(worldClip, null);
@@ -131,6 +131,8 @@ export function createCharacter(manifest, scene, slots, loadGLB) {
     st.oneShotEnd = ONE_SHOT[name] || 0;
     if (mixer) playClip(null, clip || clipForAction(action));
   }
+  function goHome() { st.action = 'idle'; st.moveTo = home.clone(); st.face = null; st.alphaTarget = st.alphaBase; st.oneShotEnd = 0; }
+  function react(type) { if (type === 'glow') st.glow = 1; else { st.bump = 0; if (type === 'hop' || type === 'spill') st.glow = .4; } }
   function target(t) {
     const b = st.base, p = { ...ZERO, ...POSES[b](t) };
     if (st.moving && (b === 'idle' || b === 'dance' || b === 'panic')) {
@@ -159,7 +161,8 @@ export function createCharacter(manifest, scene, slots, loadGLB) {
     const tgt = target(st.t), P = st.pose, k = 9;
     for (const key of KEYS) P[key] = damp(P[key], tgt[key], key === 'bodyX' || key === 'bodyY' || key === 'bodyZ' ? 4 : k, dt);
     const proc = !usingClip;
-    const by = proc ? P.bodyY + P.jump : 0;
+    let bump = 0; if (st.bump !== undefined) { st.bump += dt; bump = Math.abs(S(st.bump * 5.2)) * .35 * Math.max(0, 1 - st.bump / 1.2); if (st.bump > 1.2) st.bump = undefined; }
+    const by = (proc ? P.bodyY + P.jump : 0) + bump;
     body.position.set(proc ? P.dx : 0, .9 + by, proc ? P.dz : 0);
     body.rotation.set(proc ? P.bodyX : 0, 0, proc ? P.bodyZ : 0);
     pelvis.rotation.z = P.pelvisZ; spine.rotation.set(P.spineX, 0, P.spineZ); head.rotation.set(P.headX, P.headY, 0);
@@ -173,9 +176,10 @@ export function createCharacter(manifest, scene, slots, loadGLB) {
     const all = glb ? glb.mats : mats;
     for (const m of all) { if (m.transparent !== tr) { m.transparent = tr; m.depthWrite = !tr; m.needsUpdate = true; } m.opacity = a;
       if (m.emissive) { m.emissive.set(st.glow > 0 ? '#ffffff' : '#000000'); m.emissiveIntensity = st.glow * .6; } }
+    if (!glb) for (const m of meshes) m.castShadow = a > .7;
     root.visible = a > .01;
     root.scale.setScalar(Math.max(st.pop, .001));
     st.glow = damp(st.glow, 0, 2.5, dt);
   }
-  return { root, st, setWorld, act, update, useGLB, homeY: .9, get usingClip() { return usingClip; } };
+  return { root, st, setWorld, act, update, useGLB, goHome, react, homeY: .9, get usingClip() { return usingClip; } };
 }
