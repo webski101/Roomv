@@ -1,0 +1,14 @@
+{
+  "name": "one-room-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only asset pipeline. Not needed to run or deploy the site.",
+  "scripts": { "generate": "node generate_assets.mjs", "optimize": "node optimize.mjs" },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.33.5"
+  }
+}

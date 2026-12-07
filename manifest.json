@@ -69,7 +69,7 @@
       ],
       "size": [
         0.8,
-        2.0,
+        2,
         1.4
       ],
       "rotY": 1.5708,
@@ -83,7 +83,7 @@
       "pos": [
         0.3,
         0,
-        1.0
+        1
       ],
       "size": [
         2.2,
@@ -93,7 +93,7 @@
       "rotY": 0,
       "stand": [
         0.3,
-        1.0
+        1
       ]
     },
     "plant": {
@@ -105,7 +105,7 @@
       ],
       "size": [
         0.5,
-        1.0,
+        1,
         0.5
       ],
       "rotY": 0,
@@ -137,17 +137,17 @@
       "pos": [
         -2.95,
         1.6,
-        -1.0
+        -1
       ],
       "size": [
         0.1,
-        1.0,
+        1,
         0.7
       ],
       "rotY": 1.5708,
       "stand": [
         -2.1,
-        -1.0
+        -1
       ]
     }
   },
@@ -155,7 +155,7 @@
     "pos": [
       0.3,
       0,
-      1.0
+      1
     ],
     "height": 1.7,
     "glb": null
@@ -170,7 +170,7 @@
       "floor": "#b99d7a",
       "bg": "#cfd8e3",
       "fog": "#cfd8e3",
-      "fogDensity": 0.0,
+      "fogDensity": 0,
       "light": {
         "color": "#fff1dc",
         "intensity": 2.2
@@ -482,7 +482,7 @@
       "fogDensity": 0.02,
       "light": {
         "color": "#a8c4ff",
-        "intensity": 2.0
+        "intensity": 2
       },
       "emissive": 0.45,
       "accents": [
@@ -504,7 +504,7 @@
       "particles": {
         "color": "#dfe8ff",
         "size": 0.04,
-        "vy": 0.0,
+        "vy": 0,
         "drift": 0.08,
         "opacity": 0.9
       },

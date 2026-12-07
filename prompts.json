@@ -1,0 +1,67 @@
+{
+  "_readme": "world -> slot -> prompt. Every prompt starts with the style lock. Generate the character once (_character), then reuse it in every world.",
+  "_styleLock": "[WORLD STYLE], stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+  "_character": "Everyday young adult resident in yellow hoodie, navy trousers and white sneakers, T-pose, arms straight out, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+  "worlds": {
+    "room": {
+      "bed": "Cozy tidy bedsit, muted warm neutrals, single bed with blue duvet and white pillow, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Cozy tidy bedsit, muted warm neutrals, simple wooden writing desk with one drawer, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Cozy tidy bedsit, muted warm neutrals, tall floor lamp with cream shade, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Cozy tidy bedsit, muted warm neutrals, two-door wooden wardrobe, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Cozy tidy bedsit, muted warm neutrals, rectangular woven rug with border pattern, flat, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Cozy tidy bedsit, muted warm neutrals, potted leafy houseplant, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Cozy tidy bedsit, muted warm neutrals, four-pane window with white frame, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Cozy tidy bedsit, muted warm neutrals, framed vertical poster with a simple moon illustration, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    },
+    "underwater": {
+      "bed": "Sunken flooded room, teal coral and barnacle accents, bed overgrown with kelp and tiny shells, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Sunken flooded room, teal coral and barnacle accents, desk with floating papers and a barnacle-covered top, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Sunken flooded room, teal coral and barnacle accents, floor lamp glowing like an anglerfish lure, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Sunken flooded room, teal coral and barnacle accents, wardrobe with coral growing on its doors, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Sunken flooded room, teal coral and barnacle accents, flat rug shaped like a manta ray pattern, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Sunken flooded room, teal coral and barnacle accents, potted kelp plant with long swaying fronds, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Sunken flooded room, teal coral and barnacle accents, cracked window frame with seaweed and bubbles, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Sunken flooded room, teal coral and barnacle accents, framed poster of a jellyfish, algae stained, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    },
+    "alive": {
+      "bed": "Whimsical enchanted furniture, warm purple and candy colors, bed with a sleepy smiling face on the headboard, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Whimsical enchanted furniture, warm purple and candy colors, desk with tiny legs mid-stride and two cartoon eyes, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Whimsical enchanted furniture, warm purple and candy colors, floor lamp with big curious eyes on its shade, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Whimsical enchanted furniture, warm purple and candy colors, wardrobe with a grumpy face and crossed door-arms, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Whimsical enchanted furniture, warm purple and candy colors, rug with a cheeky grin, flat, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Whimsical enchanted furniture, warm purple and candy colors, potted plant with wide googly eyes, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Whimsical enchanted furniture, warm purple and candy colors, window frame with a surprised expressive face, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Whimsical enchanted furniture, warm purple and candy colors, framed poster whose picture winks, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    },
+    "zerog": {
+      "bed": "Deep-space station look, midnight blue with glowing accents, bed with strap restraints and a sleeping pod frame, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Deep-space station look, midnight blue with glowing accents, desk with magnetic clamps holding gadgets, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Deep-space station look, midnight blue with glowing accents, floor lamp with a ring-shaped glowing halo, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Deep-space station look, midnight blue with glowing accents, wardrobe styled as a storage locker with hatches, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Deep-space station look, midnight blue with glowing accents, flat rug with a star-map pattern, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Deep-space station look, midnight blue with glowing accents, potted plant in a sealed hydroponic bubble, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Deep-space station look, midnight blue with glowing accents, round porthole window with a starfield view, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Deep-space station look, midnight blue with glowing accents, framed poster of a ringed planet, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    },
+    "ghost": {
+      "bed": "Desaturated haunted grey, dusty and faded, old bed with a faded sheet draped over it, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Desaturated haunted grey, dusty and faded, dusty desk with a cracked top and cobwebs, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Desaturated haunted grey, dusty and faded, antique floor lamp with a tattered shade, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Desaturated haunted grey, dusty and faded, tall creaky wardrobe with one door ajar, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Desaturated haunted grey, dusty and faded, threadbare faded rug, flat, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Desaturated haunted grey, dusty and faded, withered dead plant in a cracked pot, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Desaturated haunted grey, dusty and faded, foggy window with a pale curtain, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Desaturated haunted grey, dusty and faded, torn framed portrait poster, faded, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    },
+    "future": {
+      "bed": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, sleek levitating bed with glowing underlight, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "desk": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, transparent holographic desk with neon edge trim, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "lamp": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, slim floor lamp made of a vertical neon tube, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "wardrobe": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, smooth metal wardrobe with glowing seams, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "rug": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, flat rug that looks like a glowing circuit board, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "plant": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, potted bioluminescent plant with neon leaves, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "window": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, window showing a neon megacity skyline, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions",
+      "poster": "Year 2126 neon cyberpunk, cyan and magenta emissive trim, framed holographic poster with a cyan glow, stylized low-poly with PBR, soft rounded forms, consistent warm key light, one object only, centered, plain background, game-ready proportions"
+    }
+  }
+}

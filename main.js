@@ -222,5 +222,17 @@ let intro = 0;
 // ---------- boot ----------
 goto(index(Q.get('world') ?? '1'), { instant: true });
 const timer = new THREE.Timer();
-renderer.setAnimationLoop(ts => { timer.update(ts); update(Math.min(timer.getDelta(), .05)); renderer.render(scene, camera); });
+// FPS tracking: ?debug overlay + a guard that lowers pixel ratio if the frame rate sags
+const dbg = $('debug'); if (Q.has('debug')) dbg.hidden = false;
+let fpsAcc = 0, fpsN = 0, fpsT = 0, fps = 60, slow = 0;
+renderer.setAnimationLoop(ts => {
+  timer.update(ts); const dt = timer.getDelta(); update(Math.min(dt, .05)); renderer.render(scene, camera);
+  fpsAcc += dt; fpsN++;
+  if (fpsAcc >= .5) {
+    fps = fpsN / fpsAcc; fpsAcc = fpsN = 0; fpsT += .5;
+    slow = fps < 45 && !document.hidden && fpsT > 4 ? slow + 1 : 0;
+    if (slow >= 4 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio - .25); renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight, false); slow = 0; }
+    if (!dbg.hidden) { const i = renderer.info; dbg.textContent = `${fps.toFixed(0)} fps · pr ${pixelRatio}\ntris ${i.render.triangles.toLocaleString()}\ncalls ${i.render.calls}\ngeo ${i.memory.geometries} tex ${i.memory.textures}\nGLB ${loadStats.done}/${loadStats.total}`; }
+  }
+});
 window.__app = { audio, goto, life, character, slots, get world() { return W[wi].id; }, renderer, scene, camera };
