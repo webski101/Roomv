@@ -1,10 +1,11 @@
 // One Room, Five What-Ifs — orchestrator. manifest.json is the single source of truth.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createSlots, skinSlot, loadGLB } from './js/props.js';
+import { createSlots, skinSlot, loadGLB, loadStats } from './js/props.js';
 import { createCharacter } from './js/character.js';
 import { createFX } from './js/fx.js';
 import { createLife } from './js/life.js';
+import { createAudio } from './js/audio.js';
 import { motionFor, reactionFor, REACT_DUR, easeOutBack, clamp01 } from './js/motion.js';
 
 const Q = new URLSearchParams(location.search);
@@ -89,7 +90,7 @@ export function goto(i, { instant = false } = {}) {
   if (tr) { queued = i; return; }
   if (i === wi && !instant) return;
   if (instant) { applyWorld(i); tr = { t: TR_SWAP, swapped: true, to: i, from: i, intro: true }; return; }
-  tr = { t: 0, swapped: false, to: i, from: wi };
+  tr = { t: 0, swapped: false, to: i, from: wi }; audio.sfx('switch');
   $('title').classList.add('swap');
   const wash = $('wash'), c = W[i].accents[0];
   wash.style.background = `radial-gradient(circle at 50% 55%, ${c}, ${W[i].fog} 70%)`;
@@ -147,6 +148,7 @@ function update(dt) {
   character.update(dt, time);
   fx.update(dt, time);
   onUpdate?.(dt, time);
+  if (intro > 0) { intro = Math.max(0, intro - dt / 2.4); dolly += .3 * intro * intro; }
   // camera: undo last frame's dolly, let orbit controls run, re-apply
   if (dollyApplied) camera.position.sub(controls.target).divideScalar(1 - dollyApplied).add(controls.target);
   controls.update();
@@ -155,9 +157,11 @@ function update(dt) {
 }
 let onUpdate = null;
 
+const audio = createAudio();
 // ---------- life: stories, subtitles, reactions, auto-play ----------
-const life = createLife({ M, W, slots, character, fx, camera, canvas, goto, getWi: () => wi, audio: null, autoplay: Q.get('autoplay') !== '0' });
-onWorldApplied = (w, i) => life.start(w);
+const life = createLife({ M, W, slots, character, fx, camera, canvas, goto, getWi: () => wi, audio, autoplay: Q.get('autoplay') !== '0' });
+onWorldApplied = (w, i) => { audio.setWorld(w.id); if (entered) life.start(w); };
+let entered = Q.has('record');
 onUpdate = (dt) => life.update(dt);
 addEventListener('keydown', () => life.touch()); addEventListener('wheel', () => life.touch(), { passive: true });
 
@@ -171,8 +175,35 @@ autoBtn.setAttribute('aria-pressed', life.st.autoplay);
 autoBtn.onclick = () => { life.st.autoplay = !life.st.autoplay; autoBtn.setAttribute('aria-pressed', life.st.autoplay); life.touch(); };
 tools.appendChild(autoBtn);
 
+// mute button
+const muteBtn = Object.assign(document.createElement('button'), { className: 'tool', title: 'Mute / unmute' });
+const ICON = { on: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  off: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>' };
+const paintMute = () => { muteBtn.innerHTML = audio.muted ? ICON.off : ICON.on; muteBtn.setAttribute('aria-pressed', audio.muted); };
+muteBtn.onclick = () => { audio.setMuted(!audio.muted); paintMute(); life.touch(); }; paintMute(); tools.prepend(muteBtn);
+addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') muteBtn.click(); });
+
+// ---------- loading + click-to-enter (rendering never waits for this) ----------
+const startEl = $('start'), loadbar = $('loadbar'), enterBtn = $('enter'), loadtxt = $('loadtxt');
+const urls = [...new Set([M.character.glb, ...W.flatMap(w => [w.character.glb, ...Object.values(w.assets || {})])].filter(Boolean))];
+const first = [...new Set([M.character.glb, W[index(Q.get('world') ?? '1')].character.glb, ...Object.values(W[index(Q.get('world') ?? '1')].assets || {})].filter(Boolean))];
+const paintLoad = () => { const t = loadStats.total || 1, p = loadStats.total ? loadStats.done / t : 1; loadbar.style.width = (p * 100) + '%';
+  loadtxt.textContent = loadStats.total ? `Loading assets ${loadStats.done}/${loadStats.total}` : 'No 3D assets listed — using placeholders'; };
+loadStats.listeners.add(paintLoad); paintLoad();
+const ready = Promise.race([Promise.all(first.map(loadGLB)), new Promise(r => setTimeout(r, 6000))]).then(() => new Promise(r => setTimeout(r, 700)));
+urls.filter(u => !first.includes(u)).forEach(u => ready.then(() => loadGLB(u)));      // everything else streams in the background
+ready.then(() => { loadbar.style.width = '100%'; enterBtn.disabled = false; loadtxt.textContent = 'Ready'; });
+function enter() {
+  if (entered && startEl.classList.contains('gone')) return;
+  entered = true; audio.start(); audio.setWorld(W[wi].id); life.start(W[wi]); life.touch();
+  startEl.classList.add('gone'); intro = 1;
+}
+enterBtn.onclick = enter;
+if (Q.has('record')) startEl.classList.add('gone');
+let intro = 0;
+
 // ---------- boot ----------
 goto(index(Q.get('world') ?? '1'), { instant: true });
 const timer = new THREE.Timer();
 renderer.setAnimationLoop(ts => { timer.update(ts); update(Math.min(timer.getDelta(), .05)); renderer.render(scene, camera); });
-window.__app = { goto, life, character, slots, get world() { return W[wi].id; }, renderer, scene, camera };
+window.__app = { audio, goto, life, character, slots, get world() { return W[wi].id; }, renderer, scene, camera };

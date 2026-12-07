@@ -50,3 +50,23 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b14; col
 #wash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 4; mix-blend-mode: screen; }
 #debug { position: fixed; left: 8px; top: 8px; z-index: 50; font: 12px/1.35 ui-monospace, Menlo, monospace; background: rgba(0,0,0,.7); color: #9fffa8; padding: 6px 9px; border-radius: 6px; pointer-events: none; white-space: pre; }
 #debug[hidden] { display: none; }
+
+.screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(40,28,80,.78), rgba(6,6,16,.94)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity .8s, visibility .8s; }
+.screen.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.card { max-width: 520px; display: grid; gap: 14px; justify-items: center; }
+.card small { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; opacity: .8; }
+.card small.muted, .muted { opacity: .6; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+.card h1 { margin: 0; font-size: clamp(38px, 9vw, 72px); line-height: .98; font-weight: 800; letter-spacing: -.03em;
+  background: linear-gradient(120deg, #fff, #9fe8ff 40%, #ff9de6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card p { margin: 0; font-size: 16px; opacity: .85; max-width: 440px; }
+.bar { width: min(320px, 70vw); height: 6px; border-radius: 6px; background: rgba(255,255,255,.14); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7ff0ff, #ff9de6); transition: width .25s; }
+#enter { font: inherit; font-weight: 700; font-size: 18px; padding: 14px 34px; border-radius: 999px; border: 0; cursor: pointer; color: #0b0b14; background: #fff;
+  box-shadow: 0 0 0 0 rgba(255,255,255,.5); transition: transform .15s, opacity .3s; }
+#enter:disabled { opacity: .35; cursor: progress; }
+#enter:not(:disabled) { animation: pulse 2s infinite; }
+#enter:active { transform: scale(.96); }
+@keyframes pulse { 70% { box-shadow: 0 0 0 16px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+.tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
