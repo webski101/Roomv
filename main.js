@@ -1,4 +1,4 @@
-// One Room, Five What-Ifs — orchestrator. manifest.json is the single source of truth.
+// RoomV (One Room, Five What-Ifs) — orchestrator. manifest.json is the single source of truth.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createSlots, skinSlot, loadGLB, loadStats } from './js/props.js';
@@ -187,14 +187,14 @@ function setCard(title, small, sub, on) { $('cardtitle').innerHTML = title; $('c
 if (RECORD) {
   controls.enabled = false; life.st.speed = 1.6; life.st.autoplay = false;
   rec = { phase: 'title', t: 0 };
-  setCard('One Room,<br>Five What-Ifs', 'V2Fun 2026 · 3D AI Hackathon', 'One fixed room. Five lives inside it.', true);
+  setCard('RoomV', 'V2Fun 2026 · 3D AI Hackathon', 'One Room, Five What-Ifs.', true);
   const unlock = () => { audio.start(); audio.setWorld(W[wi].id); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
   addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);          // audio only if you click once before recording
   life.st.onEnd = () => {
     if (rec.phase === 'title' || rec.phase === 'end' || rec.advancing) return true;
     rec.advancing = true;
     if (wi < W.length - 1) goto(wi + 1);
-    else { rec.phase = 'end'; rec.t = 0; setCard('One room.<br>Infinite worlds.', 'V2Fun 2026 · 3D AI Hackathon', 'One room. One resident. Every object re-skinned, every life different.', true); }
+    else { rec.phase = 'end'; rec.t = 0; setCard('RoomV', 'One room. Infinite worlds.', 'Every object re-skinned. Every life different.', true); }
     return true;
   };
 }

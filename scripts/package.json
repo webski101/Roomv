@@ -1,5 +1,5 @@
 {
-  "name": "one-room-scripts",
+  "name": "roomv-scripts",
   "private": true,
   "type": "module",
   "description": "Dev-only asset pipeline. Not needed to run or deploy the site.",
