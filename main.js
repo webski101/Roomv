@@ -6,9 +6,12 @@ import { createCharacter } from './js/character.js';
 import { createFX } from './js/fx.js';
 import { createLife } from './js/life.js';
 import { createAudio } from './js/audio.js';
+import { shotPose, TITLE_HOLD, END_HOLD } from './js/record.js';
 import { motionFor, reactionFor, REACT_DUR, easeOutBack, clamp01 } from './js/motion.js';
 
 const Q = new URLSearchParams(location.search);
+const RECORD = Q.has('record') || /\/video\/?$/.test(location.pathname);
+if (RECORD) document.body.classList.add('record');
 const M = await fetch('manifest.json').then(r => r.json());
 const W = M.worlds, TR_DUR = 1.1, TR_SWAP = .45;
 const $ = id => document.getElementById(id);
@@ -149,6 +152,7 @@ function update(dt) {
   fx.update(dt, time);
   onUpdate?.(dt, time);
   if (intro > 0) { intro = Math.max(0, intro - dt / 2.4); dolly += .3 * intro * intro; }
+  if (rec) { recCamera(dt, dolly); return; }
   // camera: undo last frame's dolly, let orbit controls run, re-apply
   if (dollyApplied) camera.position.sub(controls.target).divideScalar(1 - dollyApplied).add(controls.target);
   controls.update();
@@ -157,11 +161,12 @@ function update(dt) {
 }
 let onUpdate = null;
 
+
 const audio = createAudio();
 // ---------- life: stories, subtitles, reactions, auto-play ----------
 const life = createLife({ M, W, slots, character, fx, camera, canvas, goto, getWi: () => wi, audio, autoplay: Q.get('autoplay') !== '0' });
-onWorldApplied = (w, i) => { audio.setWorld(w.id); if (entered) life.start(w); };
-let entered = Q.has('record');
+onWorldApplied = (w, i) => { if (rec) rec.advancing = false; audio.setWorld(w.id); if (entered) life.start(w); };
+let entered = RECORD;
 onUpdate = (dt) => life.update(dt);
 addEventListener('keydown', () => life.touch()); addEventListener('wheel', () => life.touch(), { passive: true });
 
@@ -174,6 +179,35 @@ const autoBtn = Object.assign(document.createElement('button'), { className: 'to
 autoBtn.setAttribute('aria-pressed', life.st.autoplay);
 autoBtn.onclick = () => { life.st.autoplay = !life.st.autoplay; autoBtn.setAttribute('aria-pressed', life.st.autoplay); life.touch(); };
 tools.appendChild(autoBtn);
+
+// ---------- record mode director ----------
+let rec = null; const _pose = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: 40 };
+const card = $('card');
+function setCard(title, small, sub, on) { $('cardtitle').innerHTML = title; $('cardsmall').textContent = small; $('cardsub').textContent = sub; card.classList.toggle('gone', !on); }
+if (RECORD) {
+  controls.enabled = false; life.st.speed = 1.6; life.st.autoplay = false;
+  rec = { phase: 'title', t: 0 };
+  setCard('One Room,<br>Five What-Ifs', 'V2Fun 2026 · 3D AI Hackathon', 'One fixed room. Five lives inside it.', true);
+  const unlock = () => { audio.start(); audio.setWorld(W[wi].id); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
+  addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);          // audio only if you click once before recording
+  life.st.onEnd = () => {
+    if (rec.phase === 'title' || rec.phase === 'end' || rec.advancing) return true;
+    rec.advancing = true;
+    if (wi < W.length - 1) goto(wi + 1);
+    else { rec.phase = 'end'; rec.t = 0; setCard('One room.<br>Infinite worlds.', 'V2Fun 2026 · 3D AI Hackathon', 'One room. One resident. Every object re-skinned, every life different.', true); }
+    return true;
+  };
+}
+function recCamera(dt, dolly) {
+  rec.t += dt;
+  if (rec.phase === 'title' && rec.t > TITLE_HOLD) { rec.phase = 'world'; card.classList.add('gone'); life.start(W[wi]); }
+  if (rec.phase === 'end' && rec.t > END_HOLD && Q.has('loop')) { rec.phase = 'world'; card.classList.add('gone'); goto(0); }
+  const u = rec.phase === 'world' ? life.st.t / M.storyLength : rec.phase === 'end' ? 1 : 0;
+  shotPose(wi, u, time, _pose);
+  camera.position.copy(_pose.pos).sub(_pose.target).multiplyScalar(1 - dolly).add(_pose.target);
+  camera.lookAt(_pose.target);
+  const f = _pose.fov + dolly * 40; if (Math.abs(camera.fov - f) > .01) { camera.fov = f; camera.updateProjectionMatrix(); }
+}
 
 // keyboard 1-6 / arrows, swipe left/right on the bottom bar
 addEventListener('keydown', e => {
@@ -216,11 +250,11 @@ function enter() {
   startEl.classList.add('gone'); intro = 1;
 }
 enterBtn.onclick = enter;
-if (Q.has('record')) startEl.classList.add('gone');
+if (RECORD) startEl.classList.add('gone');
 let intro = 0;
 
 // ---------- boot ----------
-goto(index(Q.get('world') ?? '1'), { instant: true });
+goto(RECORD ? 0 : index(Q.get('world') ?? '1'), { instant: true });
 const timer = new THREE.Timer();
 // FPS tracking: ?debug overlay + a guard that lowers pixel ratio if the frame rate sags
 const dbg = $('debug'); if (Q.has('debug')) dbg.hidden = false;
