@@ -175,6 +175,23 @@ autoBtn.setAttribute('aria-pressed', life.st.autoplay);
 autoBtn.onclick = () => { life.st.autoplay = !life.st.autoplay; autoBtn.setAttribute('aria-pressed', life.st.autoplay); life.touch(); };
 tools.appendChild(autoBtn);
 
+// keyboard 1-6 / arrows, swipe left/right on the bottom bar
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key >= '1' && e.key <= String(W.length)) goto(+e.key - 1);
+  else if (e.key === 'ArrowRight') goto(wi + 1); else if (e.key === 'ArrowLeft') goto(wi - 1);
+});
+let sw = null, swiped = false;
+dock.addEventListener('pointerdown', e => { sw = { x: e.clientX, y: e.clientY, t: performance.now() }; swiped = false; life.touch(); });
+dock.addEventListener('pointerup', e => {
+  if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y, dt = performance.now() - sw.t; sw = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 800) { swiped = true; goto(wi + (dx < 0 ? 1 : -1)); }
+});
+dock.addEventListener('click', e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+dock.addEventListener('pointercancel', () => { sw = null; });
+const setDockH = () => document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px');
+addEventListener('resize', setDockH); setDockH();
+
 // mute button
 const muteBtn = Object.assign(document.createElement('button'), { className: 'tool', title: 'Mute / unmute' });
 const ICON = { on: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',

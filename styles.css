@@ -45,7 +45,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b14; col
   #dock button { flex: 1 1 0; flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: 16px; min-height: 54px; font-size: 11px; justify-content: center; }
   #dock button b { width: 20px; height: 20px; }
 }
-@media (max-height: 460px) { #title p { display: none; } }
+@media (max-height: 460px) {
+  #title p, #title small { display: none; }
+  #title h1 { font-size: 20px; }
+  #tools .tool { width: 38px; height: 38px; }
+  #dock { padding-top: 6px; padding-bottom: calc(6px + var(--safe-b)); }
+  #dock button { min-height: 38px; padding: 4px 12px; font-size: 13px; }
+  #subtitle { font-size: 14px; padding: 6px 12px; max-width: 56vw; bottom: calc(var(--dock-h, 60px) + var(--safe-b) + 10px); }
+}
 
 #wash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 4; mix-blend-mode: screen; }
 #debug { position: fixed; left: 8px; top: 8px; z-index: 50; font: 12px/1.35 ui-monospace, Menlo, monospace; background: rgba(0,0,0,.7); color: #9fffa8; padding: 6px 9px; border-radius: 6px; pointer-events: none; white-space: pre; }
